@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRIBE Studio</title>
+  <meta name="description" content="TRIBE Studio - Your one-stop leisure place in central city. Photography, Dance, Board Game, Film and more!">
+  <meta name="keywords" content="Photography, Dance, Board Game, Film, Studio, Leisure, Central City">
+
+  <style>
+    /* ========== 全局基础样式 ========== */
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: #000;
+      color: #fa0de7;
+    }
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      text-decoration: none;
+      color: #fa0de7;
+    }
+
+    /* ========== 头部导航 ========== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      background: #000;
+      z-index: 1000;
+    }
+    /* 右侧下拉菜单 */
+    .dropdown {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+    }
+    .dropdown-icon {
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 30px;
+      background-color: #fa0de7;
+      color: #000;
+      border-radius: 50%;
+    }
+    .dropdown-content {
+      display: none; /* 默认隐藏 */
+      position: absolute;
+      top: 50px; /* 相对 dropdown-icon 往下 */
+      right: 0; /* 改为右对齐，向左展开 */
+      background-color: #000;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+    .dropdown-content a {
+      color: #fa0de7;
+      padding: 10px 15px;
+      display: block;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dropdown-content a:hover {
+      background-color: #fa0de7;
+      color: #000;
+      box-shadow: 0 0 10px #fa0de7;
+      transform: scale(1.02);
+    }
+
+    /* 左侧 Logo */
+    .logo-container {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+    }
+    .logo-container img {
+      height: 50px;
+    }
+
+    /* ========== 霓虹闪烁动画关键帧 ========== */
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 
+          0 0 5px  #fa0de7, 
+          0 0 10px #fa0de7, 
+          0 0 20px #fa0de7, 
+          0 0 40px #fa0de7;
+        color: #fa0de7;
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+        color: #fa0de7;
+      }
+    }
+
+    /* ========== 主体 Hero 区域 ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+      margin-top: 20px; /* 减少间距 */
+    }
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .hero .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 0 40px;
+      color: #fff;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    /* YOLO DANCE 做霓虹闪烁 */
+    .hero .content h2 {
+      font-size: 96px;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+      color: #fa0de7;
+      animation: flicker 2.5s infinite; /* 闪烁动画 */
+    }
+    /* 其他文字仍保留增大 20% 的效果 */
+    .hero .content p {
+      font-size: 22px;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+
+    .main-tagline {
+        font-size: 36px !important;
+        font-weight: 900 !important;
+        color: #fa0de7 !important;
+        line-height: 1.1;
+        margin: 35px 0;
+        text-align: center;
+        letter-spacing: 1px !important;
+        max-width: 95%;
+        margin-left: auto;
+        margin-right: auto;
+        text-shadow: 0 0 20px rgba(250, 13, 231, 0.7) !important;
+       }
+
+       .sub-tagline {
+         font-size: 18px;
+         margin-bottom: 10px;
+         text-align: center;
+       }
+
+       .hero-image {
+          width: 120px;
+          height: auto;
+          margin-bottom: 20px;
+          opacity: 0.9;
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .mobile-grid {
+          display: none;
+        }
+    .hero .content a.book-btn {
+      padding: 8px 20px;
+      background: #fa0de7;
+      color: #000;
+      font-size: 16px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      display: inline-block;
+      margin-bottom: 20px; 
+    }
+    .hero .content a.book-btn:hover {
+      background: #e00bd1;
+    }
+    
+    /* 桌面端四宫格水平排列 */
+    .mobile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1fr;
+      gap: 15px;
+      width: 100%;
+      height: 25vh;
+      margin: 30px 0;
+    }
+    
+    .grid-item {
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    
+    .grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ========== Contact Us 区域（覆盖在视频上方） ========== */
+    .contact-section {
+      margin-top: 0px; /* 适度加大间距，让它更往下 */
+      text-align: center;
+      color: #fff;
+    }
+    .contact-section p {
+      margin: 0 0 15px;
+      font-size: 25px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .contact-links a {
+      display: block;
+      align-items: center;
+      margin: 0 auto;
+      font-size: 18px;
+      color: #fa0de7;
+    }
+    .contact-links a svg {
+      margin-right: 5px;
+      width: 20px;
+      height: 20px;
+    }
+    /* 缩小 YOLO DANCE SG. 2025 字体 */
+    .contact-links p {
+      font-size: 10px; /* 根据需要可再次微调 */
+      margin-top: 8px; /* 与上方链接保持一点间距 */
+    }
+
+    /* 社交媒体图标 */
+    .social-media-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+    .social-media-logos img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    /* ========== 页脚 ========== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+      color: #fa0de7;
+    }
+    footer p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* ========== 媒体查询 ========== */
+    @media (max-width: 768px) {
+      header {
+        height: 60px;
+      }
+      .logo-container {
+        left: 15px;
+      }
+      .logo-container img {
+        height: 40px;
+      }
+      .dropdown {
+        right: 15px;
+      }
+      .hero {
+        height: calc(100vh - 60px);
+        margin-top: 15px;
+      }
+      .hero .content {
+        padding: 0 25px;
+      }
+      .hero .content h2 {
+        font-size: 38px;
+      }
+      .hero .content p {
+        font-size: 14px;
+      }
+      .main-tagline {
+          letter-spacing: 0.5px !important;
+          word-spacing: -1px;
+          font-size: 22px !important;
+          margin: 30px 0;
+          max-width: 98%;
+          }
+       .sub-tagline {
+         font-size: 14px;
+         margin-bottom: 8px;
+         text-align: center;
+       }
+       .hero-image {
+          width: 80px;
+          margin-bottom: 15px;
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        
+        .mobile-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 1fr 1fr;
+          gap: 8px;
+          width: 100%;
+          height: 40vh;
+          margin: 20px 0;
+        }
+        
+        .grid-item {
+          overflow: hidden;
+          border-radius: 8px;
+        }
+        
+        .grid-item img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+       .hero .content a.book-btn {
+        font-size: 14px;
+        padding: 6px 16px;
+        color: #fff;
+      }
+      .contact-section {
+        margin-top: 15px; 
+      }
+      .contact-section p {
+        font-size: 18px;
+      }
+      .contact-links a {
+        font-size: 16px;
+      }
+      .contact-links p {
+        font-size: 14px;
+      }
+    }
+
+    /* 中等屏幕尺寸优化 */
+     @media (max-width: 1024px) and (min-width: 769px) {
+       .main-tagline {
+          font-size: 34px !important;
+          letter-spacing: 1px !important;
+          margin: 32px 0;
+        }
+       .hero .content {
+         padding: 0 30px;
+       }
+       .hero .content p {
+         font-size: 18px;
+       }
+       .sub-tagline {
+          font-size: 16px;
+          margin-bottom: 9px;
+          text-align: center;
+        }
+        .hero-image {
+          width: 100px;
+          margin-bottom: 18px;
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        
+        .mobile-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 1fr 1fr;
+          gap: 12px;
+          height: 30vh;
+          margin: 25px 0;
+        }
+      }
+  </style>
+</head>
+
+<body>
+  <!-- 头部导航 -->
+  <header>
+    <!-- 左侧下拉菜单 -->
+    <div class="dropdown" id="dropdown">
+      <div class="dropdown-icon" id="dropdownIcon">☰</div>
+      <div class="dropdown-content" id="dropdownMenu">
+        <a href="#">关于我们 About us</a>
+        <a href="#">摄影摄像 Photography</a>
+        <a href="https://yolodancesg.github.io/homepage/">舞蹈 Dance</a>
+        <a href="#">桌游娱乐 Game Activities</a>
+        <a href="contact.html">联系我们 Contact us</a>
+      </div>
+    </div>
+    <!-- 居中 Logo -->
+    <div class="logo-container">
+      <img src="TRIBE_LOGO.png" height="50px" alt="TRIBE Studio Logo" />
+    </div>
+  </header>
+
+  <!-- Hero 部分：视频全屏 + 中央文字 + Contact 覆盖在视频上方 -->
+  <div class="hero">
+    <!-- 如果有视频文件，取消注释并修改 src 路径 -->
+    <!--
+    <video autoplay loop muted>
+      <source src="dance-studio-video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    -->
+    <div class="content">
+      <!-- <h2>TRIBE Studio</h2> -->
+      <!-- 移动端四宫格图片 -->
+      <div class="mobile-grid">
+        <div class="grid-item">
+          <img src="image.png" alt="Activity 1" />
+        </div>
+        <div class="grid-item">
+          <img src="TRIBE_LOGO.png" alt="Activity 2" />
+        </div>
+        <div class="grid-item">
+          <img src="image.png" alt="Activity 3" />
+        </div>
+        <div class="grid-item">
+          <img src="TRIBE_LOGO.png" alt="Activity 4" />
+        </div>
+      </div>
+      
+      <p class="main-tagline">
+        YOUR ONE-STOP<br />
+        LEISURE PLACE<br />
+        IN CENTRAL CITY
+      </p>
+      <p class="sub-tagline">
+        PHOTOGRAPHY, DANCE, BOARD GAME, FILM.
+      </p>
+      
+      <a href="contact.html" class="book-btn">BOOK NOW</a>
+
+    </div>
+    <!-- /.content -->
+  </div>
+  <!-- /.hero -->
+
+  <!-- 页脚 -->
+  <!-- <footer>
+    <p>&copy; 2025 YOLO DANCE. All Rights Reserved.</p>
+  </footer> -->
+
+  <!-- 下拉菜单点击控制的脚本 -->
+  <script>
+    const dropdownIcon = document.getElementById('dropdownIcon');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+
+    dropdownIcon.addEventListener('click', () => {
+      // 切换 display 样式来显示或隐藏菜单
+      if (dropdownMenu.style.display === 'block') {
+        dropdownMenu.style.display = 'none';
+      } else {
+        dropdownMenu.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

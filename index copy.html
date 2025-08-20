@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRIBE Studio</title>
+  <meta name="description" content="TRIBE Studio - Your one-stop leisure place in central city. Photography, Dance, Board Game, Film and more!">
+  <meta name="keywords" content="Photography, Dance, Board Game, Film, Studio, Leisure, Central City">
+
+  <style>
+    /* ========== 全局基础样式 ========== */
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: #000;
+      color: #fa0de7;
+    }
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      text-decoration: none;
+      color: #fa0de7;
+    }
+
+    /* ========== 头部导航 ========== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      background: #000;
+      z-index: 1000;
+    }
+    /* 右侧下拉菜单 */
+    .dropdown {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+    }
+    .dropdown-icon {
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 30px;
+      background-color: #fa0de7;
+      color: #000;
+      border-radius: 50%;
+    }
+    .dropdown-content {
+      display: none; /* 默认隐藏 */
+      position: absolute;
+      top: 50px; /* 相对 dropdown-icon 往下 */
+      right: 0; /* 改为右对齐，向左展开 */
+      background-color: #000;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+    .dropdown-content a {
+      color: #fa0de7;
+      padding: 10px 15px;
+      display: block;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dropdown-content a:hover {
+      background-color: #fa0de7;
+      color: #000;
+    }
+
+    /* 左侧 Logo */
+    .logo-container {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+    }
+    .logo-container img {
+      height: 50px;
+    }
+
+    /* ========== 霓虹闪烁动画关键帧 ========== */
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 
+          0 0 5px  #fa0de7, 
+          0 0 10px #fa0de7, 
+          0 0 20px #fa0de7, 
+          0 0 40px #fa0de7;
+        color: #fa0de7;
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+        color: #fa0de7;
+      }
+    }
+
+    /* ========== 主体 Hero 区域 ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+      margin-top: 70px; /* 避免被 header 遮住 */
+    }
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .hero .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 0 20px;
+      color: #fff;
+    }
+    /* YOLO DANCE 做霓虹闪烁 */
+    .hero .content h2 {
+      font-size: 96px;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+      color: #fa0de7;
+      animation: flicker 2.5s infinite; /* 闪烁动画 */
+    }
+    /* 其他文字仍保留增大 20% 的效果 */
+    .hero .content p {
+      font-size: 29px;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+    .hero .content a.book-btn {
+      padding: 12px 28px;
+      background: #fa0de7;
+      color: #000;
+      font-size: 20px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      display: inline-block;
+      margin-bottom: 20px; 
+    }
+    .hero .content a.book-btn:hover {
+      background: #e00bd1;
+    }
+
+    /* ========== Contact Us 区域（覆盖在视频上方） ========== */
+    .contact-section {
+      margin-top: 0px; /* 适度加大间距，让它更往下 */
+      text-align: center;
+      color: #fff;
+    }
+    .contact-section p {
+      margin: 0 0 15px;
+      font-size: 25px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .contact-links a {
+      display: block;
+      align-items: center;
+      margin: 0 auto;
+      font-size: 18px;
+      color: #fa0de7;
+    }
+    .contact-links a svg {
+      margin-right: 5px;
+      width: 20px;
+      height: 20px;
+    }
+    /* 缩小 YOLO DANCE SG. 2025 字体 */
+    .contact-links p {
+      font-size: 10px; /* 根据需要可再次微调 */
+      margin-top: 8px; /* 与上方链接保持一点间距 */
+    }
+
+    /* 社交媒体图标 */
+    .social-media-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+    .social-media-logos img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    /* ========== 页脚 ========== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+      color: #fa0de7;
+    }
+    footer p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* ========== 媒体查询 ========== */
+    @media (max-width: 768px) {
+      header {
+        height: 60px;
+      }
+      .logo-container {
+        left: 15px;
+      }
+      .logo-container img {
+        height: 40px;
+      }
+      .dropdown {
+        right: 15px;
+      }
+      .hero {
+        height: calc(100vh - 60px);
+        margin-top: 60px;
+      }
+      .hero .content h2 {
+        font-size: 38px;
+      }
+      .hero .content p {
+        font-size: 18px;
+      }
+      .hero .content a.book-btn {
+        font-size: 19px;
+        padding: 10px 20px;
+      }
+      .contact-section {
+        margin-top: 15px; 
+      }
+      .contact-section p {
+        font-size: 18px;
+      }
+      .contact-links a {
+        font-size: 16px;
+      }
+      .contact-links p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 头部导航 -->
+  <header>
+    <!-- 左侧下拉菜单 -->
+    <div class="dropdown" id="dropdown">
+      <div class="dropdown-icon" id="dropdownIcon">☰</div>
+      <div class="dropdown-content" id="dropdownMenu">
+        <a href="#">HOME</a>
+        <a href="#">SERVICES</a>
+        <a href="#">BOOK ONLINE</a>
+        <a href="#">GALLERY</a>
+        <a href="#">CONTACT US</a>
+      </div>
+    </div>
+    <!-- 居中 Logo -->
+    <div class="logo-container">
+      <img src="TRIBE_LOGO.png" height="50px" alt="TRIBE Studio Logo" />
+    </div>
+  </header>
+
+  <!-- Hero 部分：视频全屏 + 中央文字 + Contact 覆盖在视频上方 -->
+  <div class="hero">
+    <!-- 如果有视频文件，取消注释并修改 src 路径 -->
+    <!--
+    <video autoplay loop muted>
+      <source src="dance-studio-video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    -->
+    <div class="content">
+      <h2>TRIBE Studio</h2>
+      <p>
+        YOUR ONE-STOP<br />
+        LEISURE PLACE<br />
+        IN CENTRAL CITY
+      </p>
+      <p style="font-size: 24px; margin-bottom: 30px;">
+        PHOTOGRAPHY, DANCE, Board Game, film...
+      </p>
+      <a href="#" class="book-btn">BOOK NOW</a>
+
+      <!-- 联系方式：放置在按钮下方 -->
+      <div class="contact-section">
+        <!-- <p>Contact Us</p> -->
+        <div class="contact-links">
+          <!-- WeChat -->
+          <a href="#">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 576 512"
+              width="20"
+              height="20"
+              transform="translate(0 6)"
+            >
+              <path
+                fill="currentColor"
+                d="M385.2 167.6c6.4 0 12.6 .3 18.8 1.1C387.4 90.3 303.3 32 207.7 32 100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6 68-34.1c24.4 4.8 43.8 9.7 68.2 9.7 6.2 0 12.1-.3 18.3-.8-4-12.9-6.2-26.6-6.2-40.8-.1-84.9 72.9-154 165.3-154zm-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4 0 14.5-9.7 24.2-24.2 24.2-14.8 0-29.3-9.7-29.3-24.2 .1-14.7 14.6-24.4 29.3-24.4zm-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2 0-14.8 14.8-24.4 29.3-24.4 14.8 0 24.4 9.7 24.4 24.4 0 14.6-9.6 24.2-24.4 24.2zM563 319.4c0-77.9-77.9-141.3-165.4-141.3-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3-14.8-48.6C534 402.1 563 363.2 563 319.4zm-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.8 0 24.4 9.7 24.4 19.3 0 10-9.7 19.6-24.4 19.6zm107.1 0c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.5 0 24.4 9.7 24.4 19.3 .1 10-9.9 19.6-24.4 19.6z"
+              />
+            </svg>
+            tribestudio
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="#">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 448 512"
+              width="20"
+              height="20"
+              transform="translate(0 6)"
+            >
+              <path
+                fill="currentColor"
+                d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"
+            />
+            </svg>
+            Contact us for booking
+          </a>
+          <!-- Telegram -->
+          <a href="#">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 496 512"
+              width="20"
+              height="20"
+              transform="translate(0 6)"
+            >
+              <path
+                fill="currentColor"
+                d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z"
+              />
+            </svg>
+             @tribestudio
+          </a>
+          <!-- Email -->
+          <a href="#">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 448 512"
+              width="25"
+              height="20"
+              transform="translate(0 6)"
+            >
+              <path
+                fill="currentColor"
+                d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"
+              />
+            </svg>
+            contact@tribestudio.com
+          </a>
+        </div>
+          <!-- 缩小 YOLO DANCE SG. 2025 的字体 -->
+          <p>TRIBE Studio. 2025</p>
+
+        <!-- 更多社交媒体图标，按需添加/修改链接 -->
+        <div class="social-media-logos">
+          <a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg"  width="30" height="30" viewBox="0 0 448 512">
+              <path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+          </a>
+          <a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 448 512">
+              <path fill="currentColor" d="M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z"/>
+            </svg>
+          </a>
+          <a href="https://www.xiaohongshu.com/user/profile/64c22233000000001403f21a?xsec_token=YBpiAZ-YgBYB3BM0hPX0QawmRukbtX5uIa_QSXLTRnr_A=&xsec_source=app_share&xhsshare=CopyLink&appuid=64c22233000000001403f21a&apptime=1736827805&share_id=9e97d6d6f4d94244818071156f2ca7b4">
+            <svg xmlns="http://www.w3.org/2000/svg" height="30" width="30" viewBox="0 0 256 256">
+              <title>Xiaohongshu logo - Brandlogos.net</title>
+              <path
+                  d="M289.44,256H477.67c17.93,0,33.86,15.57,34.33,33.48V477.72A35.09,35.09,0,0,1,477.66,512H289.5A35.14,35.14,0,0,1,256,477.64V289.56C256.43,271.93,271.81,256.5,289.44,256Zm16.73,91.44c-.13,19.87-.06,39.75-.16,59.63a2.1,2.1,0,0,1-2.13,2.6c-2.39.14-4.79.06-7.19.08,1.61,4,3.35,7.86,5.15,11.73,4.52-.15,9.68.79,13.54-2.17,3.47-2.58,4.58-7.17,4.51-11.3,0-20.19,0-40.39-.09-60.58C315.26,347.41,310.71,347.4,306.17,347.44Zm56.08-.9q-5.08,11.67-10.36,23.24c-1,2.31-2.21,5.37-.11,7.46,2.69,2.44,6.64,1.5,9.94,1.72-2.29,5.78-5.3,11.27-7.23,17.19-1.07,2.92,1.6,5.89,4.52,5.92,5.29.36,10.6,0,15.9.14,1.73-3.87,3.47-7.73,5.17-11.62-3.09,0-6.21.22-9.25-.39,3.29-8.26,7.19-16.25,10.68-24.41-4.27-.5-9.1.89-13-.77,1.9-6.4,5.36-12.27,7.8-18.5C371.61,346.5,366.93,346.47,362.25,346.54Zm72.75.05,0,5.21c-3.06,0-6.12,0-9.18,0q0,7,0,13.93c3.07,0,6.13,0,9.19.06q.12,6,0,12.08c-4.6.09-9.21,0-13.81.07-.06,4.64-.05,9.27,0,13.9,4.61.05,9.23,0,13.84,0,0,9.86,0,19.73,0,29.59,4.62,0,9.23,0,13.85,0q0-14.79,0-29.57c6.74,0,13.47-.1,20.21,0,2.37-.2,5.08,1.46,5,4.07a110.67,110.67,0,0,1,0,11.08,2.26,2.26,0,0,1-2.12,2.39c-3.85.28-7.71,0-11.57.13,1.7,4,3.35,8,5.28,11.95,6.35-.33,14.11,1.27,18.95-4,4.6-4.26,3.22-11,3.41-16.56-.29-5.85,1.14-12.46-2.49-17.58-3.09-4.34-8.66-5.52-13.68-5.61-.3-7,1.37-15.19-3.78-20.88-4.8-5.38-12.53-5.4-19.17-5.14l0-5.2C444.23,346.56,439.61,346.57,435,346.59Zm-49.42,5.22q0,7,0,13.92c2.9,0,5.79,0,8.69,0,0,13.91,0,27.83,0,41.74-4.15.07-8.31,0-12.46.05-2.15,4.62-4.25,9.26-6.34,13.9,15.48.06,31,0,46.44,0q0-6.94,0-13.9c-4.45,0-8.91,0-13.36-.05q0-20.88,0-41.77c2.91,0,5.81,0,8.72,0,0-4.64,0-9.29,0-13.93C406.73,351.79,396.16,351.77,385.58,351.81Zm91.35,1.28c-3.88,2.94-2.61,8.32-2.78,12.51,2.59,0,5.19.14,7.78-.09,4.16-.38,7.29-5.23,5.62-9.15C486.24,352.06,480.43,350.19,476.93,353.09ZM283,365.72c-.7,9.12-1.41,18.23-2.07,27.35a22.12,22.12,0,0,1-1.32,6.06c2.34,5.35,4.68,10.7,7.18,16,5.6-7.49,7.68-16.93,8.26-26.1.49-7.8,1.36-15.59,1.64-23.4C292.1,365.79,287.54,365.68,283,365.72Zm46.13,0q1,12.69,2,25.37c.73,8.48,2.92,17.12,8.1,24,2.47-5.29,4.83-10.63,7.17-16A21.67,21.67,0,0,1,345,393c-.66-9.09-1.38-18.18-2.08-27.27Q336,365.69,329.1,365.72Zm17.16,54.69c7.08,2.09,14.58.66,21.85,1.05,2.14-4.63,4.27-9.27,6.35-13.93-7.27-.28-14.67.76-21.8-1.07Q349.42,413.41,346.26,420.41Z"
+                  transform="translate(-256 -256)" style="fill:#fa0de7" />
+              <path
+                  d="M448.77,365.77c3,.43,7-1.22,9.29,1.2.38,3.65.1,7.32.14,11-3.11,0-6.23,0-9.34,0Q448.77,371.87,448.77,365.77Z"
+                  transform="translate(-256 -256)" style="fill:#ff2741" />
+              <path
+                  d="M306.17,347.44c4.54,0,9.09,0,13.63,0,.13,20.19.08,40.39.09,60.58.07,4.13-1,8.72-4.51,11.3-3.86,3-9,2-13.54,2.17-1.8-3.87-3.54-7.77-5.15-11.73,2.4,0,4.8.06,7.19-.08a2.1,2.1,0,0,0,2.13-2.6C306.11,387.19,306,367.31,306.17,347.44Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M362.25,346.54c4.68-.07,9.36,0,14,0-2.44,6.23-5.9,12.1-7.8,18.5,3.92,1.66,8.75.27,13,.77-3.49,8.16-7.39,16.15-10.68,24.41,3,.61,6.16.39,9.25.39-1.7,3.89-3.44,7.75-5.17,11.62-5.3-.09-10.61.22-15.9-.14-2.92,0-5.59-3-4.52-5.92,1.93-5.92,4.94-11.41,7.23-17.19-3.3-.22-7.25.72-9.94-1.72-2.1-2.09-.88-5.15.11-7.46Q357.14,358.2,362.25,346.54Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M435,346.59c4.61,0,9.23,0,13.84,0l0,5.2c6.64-.26,14.37-.24,19.17,5.14,5.15,5.69,3.48,13.9,3.78,20.88,5,.09,10.59,1.27,13.68,5.61,3.63,5.12,2.2,11.73,2.49,17.58-.19,5.57,1.19,12.3-3.41,16.56-4.84,5.23-12.6,3.63-18.95,4-1.93-3.91-3.58-7.94-5.28-11.95,3.86-.11,7.72.15,11.57-.13a2.26,2.26,0,0,0,2.12-2.39,110.67,110.67,0,0,0,0-11.08c.07-2.61-2.64-4.27-5-4.07-6.74-.1-13.47,0-20.21,0q0,14.79,0,29.57c-4.62,0-9.23,0-13.85,0,0-9.86,0-19.73,0-29.59-4.61,0-9.23,0-13.84,0,0-4.63,0-9.26,0-13.9,4.6,0,9.21,0,13.81-.07q.13-6,0-12.08c-3.06-.05-6.12-.09-9.19-.06q0-7,0-13.93c3.06,0,6.12,0,9.18,0Zm13.77,19.18q0,6.1.09,12.2c3.11,0,6.23,0,9.34,0,0-3.66.24-7.33-.14-11C455.77,364.55,451.77,366.2,448.77,365.77Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M385.58,351.81c10.58,0,21.15,0,31.72,0,0,4.64,0,9.29,0,13.93-2.91,0-5.81,0-8.72,0q0,20.89,0,41.77c4.45.05,8.91,0,13.36.05q0,6.94,0,13.9c-15.48,0-31,0-46.44,0,2.09-4.64,4.19-9.28,6.34-13.9,4.15,0,8.31,0,12.46-.05,0-13.91,0-27.83,0-41.74-2.9,0-5.79,0-8.69,0Q385.55,358.77,385.58,351.81Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M476.93,353.09c3.5-2.9,9.31-1,10.62,3.27,1.67,3.92-1.46,8.77-5.62,9.15-2.59.23-5.19.1-7.78.09C474.32,361.41,473.05,356,476.93,353.09Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M283,365.72c4.57,0,9.13.07,13.69-.11-.28,7.81-1.15,15.6-1.64,23.4-.58,9.17-2.66,18.61-8.26,26.1-2.5-5.28-4.84-10.63-7.18-16a22.12,22.12,0,0,0,1.32-6.06C281.56,384,282.27,374.84,283,365.72Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M329.1,365.72q6.91,0,13.83,0c.7,9.09,1.42,18.18,2.08,27.27a21.67,21.67,0,0,0,1.32,6.15c-2.34,5.35-4.7,10.69-7.17,16-5.18-6.91-7.37-15.55-8.1-24S329.77,374.18,329.1,365.72Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+              <path
+                  d="M346.26,420.41q3.17-7,6.4-13.95c7.13,1.83,14.53.79,21.8,1.07-2.08,4.66-4.21,9.3-6.35,13.93C360.84,421.07,353.34,422.5,346.26,420.41Z"
+                  transform="translate(-256 -256)" style="fill:#fff" />
+          </svg>
+          </a>
+        </div>
+      </div>
+      <!-- /.contact-section -->
+    </div>
+    <!-- /.content -->
+  </div>
+  <!-- /.hero -->
+
+  <!-- 页脚 -->
+  <!-- <footer>
+    <p>&copy; 2025 YOLO DANCE. All Rights Reserved.</p>
+  </footer> -->
+
+  <!-- 下拉菜单点击控制的脚本 -->
+  <script>
+    const dropdownIcon = document.getElementById('dropdownIcon');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+
+    dropdownIcon.addEventListener('click', () => {
+      // 切换 display 样式来显示或隐藏菜单
+      if (dropdownMenu.style.display === 'block') {
+        dropdownMenu.style.display = 'none';
+      } else {
+        dropdownMenu.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

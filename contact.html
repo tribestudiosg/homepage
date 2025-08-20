@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - TRIBE Studio</title>
+  <meta name="description" content="Contact TRIBE Studio - Your one-stop leisure place in central city. Get in touch for bookings and inquiries.">
+  <meta name="keywords" content="Contact, TRIBE Studio, Photography, Dance, Board Game, Film, Booking">
+
+  <style>
+    /* ========== 全局基础样式 ========== */
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: #000;
+      color: #fa0de7;
+    }
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      text-decoration: none;
+      color: #fa0de7;
+    }
+
+    /* ========== 头部导航 ========== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      background: #000;
+      z-index: 1000;
+    }
+    /* 右侧下拉菜单 */
+    .dropdown {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+    }
+    .dropdown-icon {
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 30px;
+      background-color: #fa0de7;
+      color: #000;
+      border-radius: 50%;
+    }
+    .dropdown-content {
+      display: none; /* 默认隐藏 */
+      position: absolute;
+      top: 50px; /* 相对 dropdown-icon 往下 */
+      right: 0; /* 改为右对齐，向左展开 */
+      background-color: #000;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+    .dropdown-content a {
+      color: #fa0de7;
+      padding: 10px 15px;
+      display: block;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dropdown-content a:hover {
+      background-color: #fa0de7;
+      color: #000;
+    }
+
+    /* 左侧 Logo */
+    .logo-container {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+    }
+    .logo-container img {
+      height: 50px;
+    }
+
+    /* ========== 主体内容区域 ========== */
+    .main-content {
+      margin-top: 70px;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 40px;
+      color: #fa0de7;
+      text-shadow: 0 0 10px #fa0de7;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    
+    .contact-info {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(250, 13, 231, 0.1);
+      padding: 40px;
+      border-radius: 10px;
+      border: 1px solid #fa0de7;
+    }
+
+    .contact-info h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #fa0de7;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .contact-item svg {
+      margin-right: 15px;
+      width: 24px;
+      height: 24px;
+    }
+
+    .contact-form {
+      background: rgba(250, 13, 231, 0.1);
+      padding: 40px;
+      border-radius: 10px;
+      border: 1px solid #fa0de7;
+    }
+
+    .contact-form h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #fa0de7;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #fa0de7;
+      font-size: 16px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      background: #000;
+      border: 1px solid #fa0de7;
+      border-radius: 5px;
+      color: #fa0de7;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      box-shadow: 0 0 10px #fa0de7;
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: #fa0de7;
+      color: #000;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: inherit;
+    }
+
+    .submit-btn:hover {
+      background: #e00bd1;
+    }
+
+    /* ========== 媒体查询 ========== */
+    /* 平板端样式 */
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .main-content {
+        padding: 50px 30px;
+      }
+      .page-title {
+        font-size: 42px;
+      }
+      .contact-info {
+        padding: 35px;
+        max-width: 500px;
+      }
+      .contact-info h3 {
+        font-size: 22px;
+      }
+      .contact-item {
+        font-size: 17px;
+      }
+    }
+    
+    /* 移动端样式 */
+    @media (max-width: 768px) {
+      header {
+        height: 60px;
+      }
+      .logo-container {
+        left: 15px;
+      }
+      .logo-container img {
+        height: 40px;
+      }
+      .dropdown {
+        right: 15px;
+      }
+      .main-content {
+        margin-top: 60px;
+        padding: 40px 15px;
+      }
+      .page-title {
+        font-size: 32px;
+      }
+      .contact-info {
+        padding: 25px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 头部导航 -->
+  <header>
+    <!-- 右侧下拉菜单 -->
+    <div class="dropdown" id="dropdown">
+      <div class="dropdown-icon" id="dropdownIcon">☰</div>
+      <div class="dropdown-content" id="dropdownMenu">
+        <a href="index.html">关于我们 About us</a>
+        <a href="#">摄影摄像 Photography</a>
+        <a href="#">舞蹈 Dance</a>
+        <a href="https://yolodancesg.github.io/homepage/">桌游娱乐 Game Activities</a>
+        <a href="contact.html">联系我们 Contact us</a>
+      </div>
+    </div>
+    <!-- 左侧 Logo -->
+    <div class="logo-container">
+      <img src="TRIBE_LOGO.png" height="50px" alt="TRIBE Studio Logo" />
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="main-content">
+    <h1 class="page-title">CONTACT US</h1>
+    
+    <div class="contact-grid">
+      <!-- 联系信息 -->
+      <div class="contact-info">
+        
+        <div class="contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor">
+            <path d="M385.2 167.6c6.4 0 12.6 .3 18.8 1.1C387.4 90.3 303.3 32 207.7 32 100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6 68-34.1c24.4 4.8 43.8 9.7 68.2 9.7 6.2 0 12.1-.3 18.3-.8-4-12.9-6.2-26.6-6.2-40.8-.1-84.9 72.9-154 165.3-154zm-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4 0 14.5-9.7 24.2-24.2 24.2-14.8 0-29.3-9.7-29.3-24.2 .1-14.7 14.6-24.4 29.3-24.4zm-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2 0-14.8 14.8-24.4 29.3-24.4 14.8 0 24.4 9.7 24.4 24.4 0 14.6-9.6 24.2-24.4 24.2zM563 319.4c0-77.9-77.9-141.3-165.4-141.3-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3-14.8-48.6C534 402.1 563 363.2 563 319.4zm-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.8 0 24.4 9.7 24.4 19.3 0 10-9.7 19.6-24.4 19.6zm107.1 0c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.5 0 24.4 9.7 24.4 19.3 .1 10-9.9 19.6-24.4 19.6z"/>
+          </svg>
+          <span>WeChat: Tribeyolo</span>
+        </div>
+        
+        <div class="contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+          </svg>
+          <span>WhatsApp: +65 93619675</span>
+        </div>
+        
+        <div class="contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
+            <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+          </svg>
+          <span>Instagram: tribestudiosg</span>
+        </div>
+        
+        <div class="contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
+            <path d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"/>
+          </svg>
+          <span>Email: tribestudiosg2025@gmail.com</span>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- 下拉菜单点击控制的脚本 -->
+  <script>
+    const dropdownIcon = document.getElementById('dropdownIcon');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+
+    dropdownIcon.addEventListener('click', () => {
+      // 切换 display 样式来显示或隐藏菜单
+      if (dropdownMenu.style.display === 'block') {
+        dropdownMenu.style.display = 'none';
+      } else {
+        dropdownMenu.style.display = 'block';
+      }
+    });
+
+    // 点击页面其他地方时隐藏菜单
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.dropdown')) {
+        dropdownMenu.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
